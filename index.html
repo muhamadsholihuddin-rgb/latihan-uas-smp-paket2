@@ -70,7 +70,7 @@ const FAKTA = {
   "9": "Tips UAS: catat topik dengan skor terendah, lalu ulangi topik itu besok."
 };
 let terbuka = localStorage.getItem("uassmp2_terbuka") === "1";
-let kelasAktif = 4;
+let kelasAktif = 7;
 let progres = {};
 try { progres = JSON.parse(localStorage.getItem("uassmp2_progres") || "{}"); } catch(e){ progres = {}; }
 const app = document.getElementById("app");
@@ -118,7 +118,7 @@ function tampilBeranda(){
   let h = `<div class="card"><h2>Yuk latihan soal SMP!</h2>
     <p class="note">Pilih kelasmu, lalu kerjakan latihan soal SMP per topik. Setiap soal ada pembahasannya. Topik pertama tiap kelas gratis.</p>
     <div class="fakta"><b>Fakta seru kelas ${kelasAktif}:</b> ${esc(FAKTA[String(kelasAktif)])}</div>
-    <div class="kelas-row">${[4,5,6].map(k => `<button class="kelas-btn ${k===kelasAktif?"aktif":""}" onclick="pilihKelas(${k})">Kelas ${k}</button>`).join("")}</div>
+    <div class="kelas-row">${[7,8,9].map(k => `<button class="kelas-btn ${k===kelasAktif?"aktif":""}" onclick="pilihKelas(${k})">Kelas ${k}</button>`).join("")}</div>
     <div class="tumpuk">
       <button class="btn lebar" onclick="mulaiTryout()">⚡ Tryout Mini Gratis (6 soal)</button>
       <button class="btn ghost lebar" onclick="tampilAnalisis()">📊 Lihat Kemajuanku</button>
